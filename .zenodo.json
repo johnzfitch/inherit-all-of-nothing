@@ -1,0 +1,27 @@
+{
+  "title": "Inherit All of Nothing: A pre-main environment bug in the OpenAI Codex CLI, the runtime code around it, and a year of follow-up",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>From September 30, 2025 to January 9, 2026, release builds of the OpenAI Codex CLI removed every <code>LD_*</code> and <code>DYLD_*</code> variable from their own environment before <code>main()</code> ran. The hardening had been written for a different binary. Codex copies its environment into every command it runs, so where CUDA or MKL were found through <code>LD_LIBRARY_PATH</code>, the agent’s commands lost them and ran slower, with no error. I measured an 11× slowdown on a 1000 × 1000 matrix multiply and reported the cause in openai/codex#8945. A maintainer removed the call within hours, and v0.80.0 shipped the fix the next day with credit.</p><p>Between March and May 2026 I wrote five documents arguing that the damage outlasted the fix: that 22 runtime values written in those months were tuned to the slow environment, and that GPT-5.4 learned defensive habits from training in it. This paper replaces them. I rechecked each of their sections against the upstream history, the code at the current head, the raw files of my probe runs and the recorded sessions. Most of the argument does not survive. Of the 22 values, 14 arrived with new features while the bug was live, five predate it, one came after the fix, one never shipped and one is a test that never existed. Nothing ties a value to the slowdown. Read reply by reply, GPT-5.4 never recommended SIGKILL first in 175 termination sessions; the SIGKILL came from Codex. The interview’s “zero reasoning on governance questions” came from a biased sample of turns. Two findings stand: a drain timeout returns an empty result marked complete, and no test checks that the environment reaches child processes. OpenAI’s 2026 misalignment reports show, in other systems, the disposition I described, models building workarounds when a path fails, and contradict my claim that monitoring would miss it.</p><p>This record has the paper (PDF and LaTeX source) with its code and stored outputs. The paper is licensed CC BY 4.0; the code is MIT-licensed, as stated in the LICENSE file.</p>",
+  "creators": [
+    {
+      "name": "Fitch, John Zachary",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0007-7953-1531"
+    }
+  ],
+  "version": "v1.0.0",
+  "publication_date": "2026-12-29",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": [
+    "AI coding agents",
+    "Codex CLI",
+    "environment variables",
+    "reproducibility",
+    "LD_LIBRARY_PATH",
+    "alignment",
+    "software engineering"
+  ],
+  "language": "eng"
+}
